@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TikTok Panel</title>
+  <style>
+    body{
+      margin:0;
+      font-family:Arial,sans-serif;
+      background:#f4f5f7;
+    }
+    .header{
+      background:#111;
+      color:white;
+      padding:20px;
+      font-size:24px;
+      font-weight:bold;
+    }
+    .container{
+      padding:20px;
+    }
+    .card{
+      background:white;
+      padding:20px;
+      margin-bottom:15px;
+      border-radius:12px;
+      box-shadow:0 2px 8px #ddd;
+    }
+    input,textarea,button{
+      width:100%;
+      box-sizing:border-box;
+      padding:12px;
+      margin-top:10px;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+    button{
+      background:#111;
+      color:white;
+      border:0;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="header">TikTok Panel</div>
+
+<div class="container">
+
+  <div class="card">
+    <h2>Dashboard</h2>
+    <p>Welcome to your TikTok content panel.</p>
+  </div>
+
+  <div class="card">
+    <h2>Add Content</h2>
+    <input type="text" placeholder="Video title">
+    <textarea placeholder="Write your caption..."></textarea>
+    <input type="text" placeholder="TikTok video URL">
+    <button onclick="addContent()">Add Content</button>
+  </div>
+
+  <div class="card">
+    <h2>My Content</h2>
+    <div id="content"></div>
+  </div>
+
+</div>
+
+<script>
+function addContent(){
+  let title = document.querySelector('input').value;
+  let caption = document.querySelector('textarea').value;
+  let url = document.querySelectorAll('input')[1].value;
+
+  if(!title || !url){
+    alert("Title aur video URL enter karo.");
+    return;
+  }
+
+  document.getElementById("content").innerHTML +=
+    "<p><b>"+title+"</b><br>"+caption+
+    "<br><a href='"+url+"' target='_blank'>Open Video</a></p><hr>";
+}
+</script>
+
+</body>
+</html>
